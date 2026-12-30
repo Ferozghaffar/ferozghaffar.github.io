@@ -5,199 +5,335 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feroz Ghaffar | Unity Game Developer</title>
 <meta name="description" content="Feroz Ghaffar, Unity game developer: mobile games for Android and iOS. Monetization, ads mediation, optimization and release-ready builds.">
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8f33'/%3E%3Ctext x='32' y='45' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='36' text-anchor='middle' fill='%23101216'%3EFG%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferozghaffar.github.io/">
+<meta property="og:title" content="Feroz Ghaffar | Unity Game Developer">
+<meta property="og:description" content="Mobile games built and updated in Unity, including one with 1M+ downloads. See the games and play one in your browser.">
+<meta property="og:image" content="https://ferozghaffar.github.io/img/share.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/hero.webp" media="(min-width:901px)">
+<link rel="preload" as="image" href="img/hero-s.webp" media="(max-width:900px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f17;--bg2:#111827;--card:#151d2c;--line:#22304a;--txt:#e6edf7;--mut:#93a1b8;--acc:#22d3ee;--acc2:#a78bfa;--ok:#34d399}
+:root{--bg:#101216;--bg2:#171a20;--card:#1d2128;--line:#2e343e;--txt:#f2f1ee;--mut:#a9afba;--org:#ff8f33;--teal:#35c7b0;--pink:#ff5d8f;--yel:#ffc247;--blue:#5aa9ff;--lime:#8fd64a;--disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.4rem;letter-spacing:.5px}
-.brand span{color:var(--acc)}
-.links a{color:var(--mut);margin-left:26px;font-weight:500;font-size:.95rem}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{font-family:var(--disp);font-weight:700;font-size:1.55rem;letter-spacing:.5px;white-space:nowrap;padding:6px 0}
+.brand span{color:var(--org)}
+.links{display:flex;gap:26px}
+.links a{color:var(--mut);font-weight:500;font-size:.95rem;padding:10px 0;white-space:nowrap}
 .links a:hover{color:var(--txt)}
-.hero{padding:96px 0 72px;background:radial-gradient(900px 420px at 80% -10%,rgba(34,211,238,.18),transparent),radial-gradient(700px 380px at 0% 10%,rgba(167,139,250,.14),transparent)}
-.tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--acc);font-size:.85rem;font-weight:600;margin-bottom:22px;background:rgba(34,211,238,.06)}
-h1{font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.08;font-weight:800;letter-spacing:-1px}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);font-size:1.15rem;max-width:640px;margin:20px 0 34px}
+h1,h2,.info h3{font-family:var(--disp);font-weight:700;line-height:1;text-wrap:balance}
+
+/* hero: real FG Pulse gameplay, text on the solid side */
+.hero{position:relative;overflow:hidden}
+.pic{position:absolute;top:0;right:0;bottom:0;width:72%;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.pic:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(16,18,22,.86) 18%,rgba(16,18,22,.25) 42%,transparent 60%),linear-gradient(0deg,var(--bg) 0,transparent 22%)}
+.hero .wrap{position:relative}
+.htxt{padding:104px 0 88px;max-width:600px}
+.tag{color:var(--org);font-weight:600;font-size:.98rem;margin-bottom:18px}
+h1{font-size:clamp(3rem,6.4vw,5.1rem);letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--org)}
+.lead{color:#d3d6dc;font-size:1.12rem;max-width:500px;margin:22px 0 32px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card);transition:.2s}
-.btn:hover{border-color:var(--acc);transform:translateY(-2px)}
-.btn.primary{background:linear-gradient(90deg,var(--acc),#3b82f6);border:none;color:#04121a}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.stat b{display:block;font-size:1.9rem;font-family:Rajdhani,sans-serif;color:var(--acc)}
-.stat span{color:var(--mut);font-size:.9rem}
-section{padding:72px 0}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.5px}
-.sub{color:var(--mut);margin-top:6px}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.fcard{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:18px;align-items:center;transition:.2s}
-.fcard:hover{border-color:var(--acc);transform:translateY(-3px)}
-.fcard img{width:84px;height:84px;border-radius:20px;object-fit:cover;flex-shrink:0;background:#0f1522}
-.fcard h3{font-size:1.02rem;line-height:1.3;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.98rem;border:1px solid #454d5a;background:var(--card);transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--txt);background:#282d36}
+.btn.primary{background:var(--org);border-color:var(--org);color:#1c0f02;font-weight:700}
+.btn.primary:hover{background:#ffa557;border-color:#ffa557}
+.cap{position:absolute;right:24px;bottom:22px;font-size:.88rem;font-weight:600;background:var(--bg);border-radius:6px;padding:11px 14px}
+.cap:hover{color:var(--org)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:24px 20px 22px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font:700 3rem/1 var(--disp);margin-bottom:6px}
+.stat:nth-child(1) b{color:var(--yel)}.stat:nth-child(2) b{color:var(--org)}.stat:nth-child(3) b{color:var(--teal)}.stat:nth-child(4) b{color:var(--pink)}
+.stat span{color:var(--mut);font-size:.93rem}
+
+section{padding:76px 0}
+.alt{background:var(--bg2)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:clamp(2.2rem,4vw,3rem)}
+.sub{color:var(--mut);margin-top:8px}
+
+.web{display:grid;grid-template-columns:1.45fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.web .shot{position:relative;display:block;min-height:430px;background:#1a1b22 url(img/fgpulse.jpg) center/cover no-repeat}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.play span{width:76px;height:76px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.play svg{width:30px;height:30px;margin-left:5px;fill:#1c0f02}
+.shot:hover .play span{transform:scale(1.07)}
+.info{padding:34px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.info h3{font-size:2.8rem}
+.info p{color:#cfd3da}
+.keys{font-size:.9rem;color:var(--mut)}.keys b{color:var(--txt)}
+.btn.pulse{background:var(--pink);border-color:var(--pink);color:#23040e;font-weight:700;align-self:flex-start;padding:13px 28px}
+.btn.pulse:hover{background:#ff7ea6;border-color:#ff7ea6}
+.btn svg{width:15px;height:15px;fill:currentColor;flex:none}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.strip img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.strip figcaption{color:var(--mut);font-size:.9rem;margin-top:8px}
+
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:#1d2840;color:var(--mut)}
-.chip.ios{color:#e5e7eb}.chip.android{color:var(--ok)}.chip.amazon{color:#fbbf24}.chip.role{color:var(--acc)}
+.chip{font-size:.78rem;font-weight:600;line-height:1.3;padding:4px 9px;border-radius:5px;background:#2a303a;color:#d3d6dc}
+.chip.ios{color:#9ccbff}.chip.android{color:#7fe0a5}.chip.amazon{color:var(--yel)}.chip.web-c{color:#ff9dbb}
+.chip.dl{background:#4a3a14;color:#ffd98a}
+
+/* featured: the first card is the lead (two columns wide), so eight cards fill three rows */
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s}
+.fcard:hover{border-color:var(--a)}
+.fcard .media{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0c0e11}
+.fb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.fh{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
+.fh img{width:56px;height:56px;border-radius:12px}
+.fb h3{font-size:1.06rem;line-height:1.3;font-weight:700}
+.fb p{color:#c3c8d0;font-size:.94rem;line-height:1.55}
+.go{margin-top:auto;padding-top:2px;color:var(--a);font-weight:600;font-size:.94rem}
+.fcard:hover .go{text-decoration:underline;text-underline-offset:4px}
+.fcard:first-child{grid-column:span 2}
+.fcard:first-child h3{font:700 2rem/1.05 var(--disp)}
+.fcard:first-child .chip.dl{background:var(--yel);color:#231700;font-size:.95rem;font-weight:700;padding:6px 12px}
+.fcard:first-child .chips{align-items:center}
+.fcard:first-child .media{aspect-ratio:2.2/1}
+@media(min-width:641px){.fcard:nth-child(2) .media{flex:1 1 0;min-height:200px}.fcard:nth-child(2) .fb{flex:0 0 auto}}
+
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.f{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:600;cursor:pointer;font-family:inherit;font-size:.88rem}
-.f.on{background:var(--acc);color:#04121a;border-color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px}
-.g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;transition:.2s;display:flex;flex-direction:column;align-items:center}
-.g:hover{border-color:var(--acc);transform:translateY(-3px)}
-.g img{width:96px;height:96px;border-radius:22px;object-fit:cover;background:#0f1522;margin-bottom:12px}
-.g h4{font-size:.86rem;font-weight:600;line-height:1.3;min-height:2.6em;margin-bottom:10px}
-.g .chips{justify-content:center}
-.past{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pcard{background:var(--card);border:1px dashed #33476b;border-radius:18px;padding:22px}
-.ph{height:150px;border-radius:12px;background:repeating-linear-gradient(45deg,#121a2a,#121a2a 12px,#162036 12px,#162036 24px);display:grid;place-items:center;color:#4b5d80;font-size:.85rem;margin-bottom:16px}
-.pcard h3{font-size:1.05rem;margin-bottom:6px}
-.pcard p{color:var(--mut);font-size:.9rem;margin-bottom:14px}
-.live{font-size:.72rem;font-weight:700;color:#f87171;background:rgba(248,113,113,.1);padding:3px 9px;border-radius:999px}
-.apk{display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border-radius:10px;background:#1d2840;border:1px solid var(--line);font-weight:600;font-size:.88rem;margin-top:4px}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.s .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.1);color:var(--acc);margin-bottom:14px}
-.s h3{font-size:1.05rem;margin-bottom:8px}
-.s p{color:var(--mut);font-size:.92rem}
+.f{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:#c3c8d0;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}
+.f:hover{border-color:#5a6372}
+.f.on{background:var(--teal);color:#04201b;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g{display:grid;grid-template-columns:68px 1fr;gap:15px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;transition:border-color .15s}
+a.g:hover{border-color:var(--teal)}
+.g>img{width:68px;height:68px;border-radius:14px}
+.g h3{font-size:.95rem;font-weight:600;line-height:1.32;margin-bottom:8px;overflow-wrap:anywhere}
+.past-g{background:transparent}
+.past-g>img{filter:saturate(.75)}
+.apk{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:8px 16px;border-radius:8px;background:var(--lime);color:#122003;font-weight:700;font-size:.9rem}
+.apk:hover{background:#a5e566}
+.apk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}
+.s svg{width:34px;height:34px;fill:none;stroke:var(--a);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.s h3{font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.s p{color:#b9bfc9;font-size:.96rem}
 .skills{display:flex;flex-wrap:wrap;gap:10px}
-.skills span{padding:9px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.92rem}
-.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px}
-.tl .it{position:relative;margin-bottom:30px}
-.tl .it:before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(34,211,238,.15)}
-.tl .when{color:var(--acc);font-weight:600;font-size:.88rem}
-.tl h3{font-size:1.08rem;margin:2px 0 4px}
-.tl p{color:var(--mut);font-size:.93rem}
-.cta{background:linear-gradient(120deg,rgba(34,211,238,.12),rgba(167,139,250,.12));border:1px solid var(--line);border-radius:22px;padding:48px;text-align:center}
-.cta p{color:var(--mut);margin:10px auto 26px;max-width:520px}
-.cta .btns{justify-content:center}
-footer{padding:30px 0;color:#5b6b86;font-size:.85rem;text-align:center;border-top:1px solid var(--line)}
-.ph-note{color:#facc15;font-size:.8rem;font-weight:600}
-.web{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:linear-gradient(135deg,#1a1030,#121a2b);border:1px solid #3a2a5a;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(255,47,214,.12)}
-.web .shot{position:relative;display:block;min-height:280px;background:#1a1030 url(img/fgpulse.jpg) center/cover no-repeat}
-.web .shot .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,8,20,.15);transition:.2s}
-.web .shot .play span{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:30px;color:#2a1240;padding-left:6px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-.web .shot:hover .play{background:rgba(10,8,20,.0)}
-.web .info{padding:36px 34px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.web .info h3{font-size:2rem;font-weight:800;letter-spacing:-.5px}
-.web .info p{color:var(--mut);line-height:1.6}
-.web .keys{font-size:.85rem;color:var(--mut)}.web .keys b{color:#e8e0ff}
-.btn.pulse{background:linear-gradient(90deg,#ff2fd6,#ff9f43);color:#170a22;border:0;font-weight:800;font-size:1.05rem;padding:15px 30px;align-self:flex-start}
-.btn.pulse:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.chip.off{color:#9aa3b2;background:#232a38}.past-g{cursor:default}.past-g img{filter:grayscale(.35);opacity:.85}.past-g:hover{transform:none;border-color:var(--line)}
-@media(max-width:900px){.web{grid-template-columns:1fr}.web .shot{min-height:0;aspect-ratio:16/9}.web .info{padding:26px 22px}.web .info h3{font-size:1.6rem}.btn.pulse{align-self:stretch;text-align:center}}
-@media(max-width:900px){.feat,.past,.svc{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.links{display:none}}
-@media(max-width:600px){.feat,.past,.svc{grid-template-columns:1fr}.hero{padding:64px 0 48px}.grid{grid-template-columns:repeat(2,1fr)}.cta{padding:32px 20px}}
+.skills span{padding:9px 15px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:.95rem}
+.cta{background:var(--org);color:#1c0f02;border-radius:14px;padding:52px 48px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.cta p{margin-top:12px;max-width:480px;font-weight:500}
+.cta .btn{background:transparent;border-color:#1c0f02}
+.cta .btn:hover{background:rgba(28,15,2,.12)}
+.cta .btn.primary{background:#1c0f02;color:#fff}
+.cta .btn.primary:hover{background:#3a2208}
+footer{padding:28px 0;color:var(--mut);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+
+/* light entrance: only the picture moves, text is readable from the first frame */
+@media(prefers-reduced-motion:no-preference){
+ .pic img{animation:push 1.4s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes push{from{transform:scale(1.08)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:1080px){.svc,.grid{grid-template-columns:1fr 1fr}.links{gap:18px}.web{grid-template-columns:1.15fr 1fr}.feat{gap:16px}}
+@media(max-width:900px){
+ .links a:not(.k){display:none}
+ .pic{position:relative;width:100%;height:min(74vw,460px)}
+ .pic img{object-position:50% 70%}
+ .pic:after{background:linear-gradient(0deg,var(--bg) 0,transparent 30%)}
+ .htxt{padding:20px 0 48px;max-width:680px}
+ .cap{right:auto;left:24px;bottom:auto;top:-50px;z-index:1}
+ .web{grid-template-columns:1fr}.web .shot{min-height:0;aspect-ratio:16/9}
+ .feat{grid-template-columns:1fr 1fr}.fcard:last-child{grid-column:span 2}
+ .cta{grid-template-columns:1fr;padding:40px 28px}
+}
+@media(max-width:640px){
+ section{padding:56px 0}
+ .wrap{padding:0 18px}.cap{left:18px}
+ .feat,.grid,.svc{grid-template-columns:1fr}.svc{gap:28px}
+ .fcard:first-child,.fcard:last-child{grid-column:auto}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{padding:18px 12px}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+ .info{padding:24px 20px}.btn.pulse{align-self:stretch}
+ .play span{width:60px;height:60px}.play svg{width:24px;height:24px}
+ .strip{gap:8px}.strip figcaption{font-size:.8rem;line-height:1.35}.strip img{border-radius:6px}
+ .htxt .btns .primary{flex:1 1 100%}.htxt .btns .btn:not(.primary){flex:1;padding:11px 12px}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="brand">FEROZ <span>GHAFFAR</span></div>
-<div class="links"><a href="#web">Web Games</a><a href="#featured">Featured</a><a href="#games">All Games</a><a href="#past">Past Games</a><a href="#services">What I Do</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top">FEROZ <span>GHAFFAR</span></a>
+<div class="links"><a href="#web">Web Games</a><a href="#featured">Featured</a><a class="k" href="#games">All Games</a><a href="#past">Past Games</a><a href="#services">What I Do</a><a class="k" href="#contact">Contact</a></div></div></nav>
 
-<header class="hero"><div class="wrap">
-<div class="tag">Unity Game Developer &middot; Mobile</div>
-<h1>I build and ship <em>mobile games</em><br>that players keep playing.</h1>
+<header class="hero" id="top">
+<div class="pic"><picture><source media="(max-width:900px)" srcset="img/hero-s.webp"><img src="img/hero.webp" width="1440" height="810" alt="FG Pulse gameplay: an orange sports car crossing a rainy neon street at night" fetchpriority="high"></picture></div>
+<div class="wrap">
+<a class="cap" href="#web">In-game: FG Pulse</a>
+<div class="htxt">
+<p class="tag">Unity Game Developer &middot; Mobile</p>
+<h1>I build and ship <em>mobile games</em> that players keep playing.</h1>
 <p class="lead">Unity (C#) developer with <b>2+ years</b> of experience building and monetizing mobile games for Android and iOS: from first prototype to release-ready builds and live ops.</p>
 <div class="btns">
-<a class="btn primary" href="#games">View my games</a>
+<a class="btn primary" href="#featured">View my games</a>
 <a class="btn" href="mailto:ferozghaffar1856@gmail.com">Email</a>
 <a class="btn" href="https://www.linkedin.com/in/ferozghaffar/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="btn" href="https://wa.me/923451486848" target="_blank" rel="noopener">WhatsApp</a>
-</div>
-<div class="stats">
-<div class="stat"><b id="sGames">33+</b><span>Games shipped & updated</span></div>
-<div class="stat"><b>3</b><span>Stores: Play, App Store, Amazon</span></div>
-<div class="stat"><b id="sScratch">8</b><span>Built from scratch</span></div>
-<div class="stat"><b>2+</b><span>Years in Unity</span></div>
-</div>
-</div></header>
+</div></div></div></header>
 
+<div class="wrap"><div class="stats">
+<div class="stat"><b>1M+</b><span>Downloads on a single game</span></div>
+<div class="stat"><b id="sGames"></b><span>Games shipped &amp; updated</span></div>
+<div class="stat"><b id="sScratch"></b><span>Built from scratch</span></div>
+<div class="stat"><b>2+</b><span>Years in Unity</span></div>
+</div></div>
+
+<main>
 <section id="web"><div class="wrap">
 <div class="sh"><div><h2>Web games</h2><p class="sub">Play right in your browser, on PC or phone. No download.</p></div></div>
 <div class="web">
-<a class="shot" href="https://ferozghaffar.github.io/fg-pulse/" target="_blank" rel="noopener" aria-label="Play FG Pulse"><div class="play"><span>&#9654;</span></div></a>
+<a class="shot" href="https://ferozghaffar.github.io/fg-pulse/" target="_blank" rel="noopener" aria-label="Play FG Pulse"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span></div></a>
 <div class="info">
-<div class="chips"><span class="chip" style="color:#ff7be8">Web game</span><span class="chip role">Built from scratch</span></div>
+<div class="chips"><span class="chip web-c">Web game</span><span class="chip">Built from scratch</span></div>
 <h3>FG Pulse</h3>
 <p>A neon night-city driving game. Drift, use nitro, switch cars, take off into flight mode and change the weather. Touch controls on phones, keyboard on PC.</p>
 <div class="keys"><b>PC:</b> WASD drive &middot; Space drift &middot; N nitro &middot; C camera &middot; G change car</div>
-<a class="btn pulse" href="https://ferozghaffar.github.io/fg-pulse/" target="_blank" rel="noopener">&#9654; Play now</a>
+<a class="btn pulse" href="https://ferozghaffar.github.io/fg-pulse/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>Play now</a>
 </div>
+</div>
+<div class="strip">
+<figure><img src="img/shots/fgp-nitro.webp" width="480" height="270" alt="" loading="lazy"><figcaption>Nitro downtown</figcaption></figure>
+<figure><img src="img/shots/fgp-drift.webp" width="480" height="270" alt="" loading="lazy"><figcaption>Wet-road drift</figcaption></figure>
+<figure><img src="img/shots/fgp-flight.webp" width="480" height="270" alt="" loading="lazy"><figcaption>City flight</figcaption></figure>
 </div>
 </div></section>
 
-<section id="featured"><div class="wrap">
+<section id="featured" class="alt"><div class="wrap">
 <div class="sh"><div><h2>Featured games</h2><p class="sub">A few highlights. Tap any card to open it on the store.</p></div></div>
 <div class="feat" id="feat"></div>
 </div></section>
 
-<section id="games" style="background:var(--bg2)"><div class="wrap">
+<section id="games"><div class="wrap">
 <div class="sh"><div><h2>All games</h2><p class="sub">Every live title I built or worked on.</p></div>
 <div class="filters" id="filters">
-<button class="f on" data-k="all">All</button><button class="f" data-k="ios">App Store</button><button class="f" data-k="android">Google Play</button><button class="f" data-k="amazon">Amazon</button><button class="f" data-k="scratch">Built from scratch</button>
+<button class="f on" aria-pressed="true" data-k="all">All</button><button class="f" aria-pressed="false" data-k="ios">App Store</button><button class="f" aria-pressed="false" data-k="android">Google Play</button><button class="f" aria-pressed="false" data-k="amazon">Amazon</button><button class="f" aria-pressed="false" data-k="scratch">Built from scratch</button>
 </div></div>
 <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="past"><div class="wrap">
+<section id="past" class="alt"><div class="wrap">
 <div class="sh"><div><h2>Past games</h2><p class="sub">Games I built or worked on that are no longer on the stores.</p></div></div>
 <div class="grid" id="pastGrid"></div>
 </div></section>
 
-<section id="services" style="background:var(--bg2)"><div class="wrap">
+<section id="services"><div class="wrap">
 <div class="sh"><div><h2>What I do</h2><p class="sub">End-to-end mobile game work, from code to the store page.</p></div></div>
 <div class="svc">
-<div class="s"><div class="ic">&#9881;</div><h3>Game development</h3><p>Gameplay, systems, UI and tools in Unity (C#), from prototype to a polished release.</p></div>
-<div class="s"><div class="ic">&#128176;</div><h3>Monetization</h3><p>AppLovin MAX + AdMob mediation, rewarded/interstitial/app-open/banner placements, IAP, Remote Config.</p></div>
-<div class="s"><div class="ic">&#128640;</div><h3>Release-ready builds</h3><p>Signed Android builds (APK/AAB), Firebase, Remote Config, AppsFlyer and analytics set up and tested.</p></div>
-<div class="s"><div class="ic">&#9889;</div><h3>Optimization</h3><p>ANR and crash fixes, smooth frame rates on low-end phones, smaller builds and memory use.</p></div>
-<div class="s"><div class="ic">&#128295;</div><h3>Updates & live ops</h3><p>Taking over existing games: new features, SDK upgrades, UI refresh and stability passes.</p></div>
-<div class="s"><div class="ic">&#127912;</div><h3>UI / UX polish</h3><p>Clean, readable mobile UI that fits every screen, notch and tablet.</p></div>
+<div class="s" style="--a:var(--org)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><h3>Game development</h3><p>Gameplay, systems, UI and tools in Unity (C#), from prototype to a polished release.</p></div>
+<div class="s" style="--a:var(--lime)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M5 21v-7M11 21V9M17 21v-9M4 9l6-6 5 4 6-5M17 2h4v4"/></svg><h3>Monetization</h3><p>AppLovin MAX + AdMob mediation, rewarded/interstitial/app-open/banner placements, IAP, Remote Config.</p></div>
+<div class="s" style="--a:var(--blue)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><h3>Release-ready builds</h3><p>Signed Android builds (APK/AAB), Firebase, Remote Config, AppsFlyer and analytics set up and tested.</p></div>
+<div class="s" style="--a:var(--yel)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 1 1 18 0M12 18l5-7M3 18h2M19 18h2"/></svg><h3>Optimization</h3><p>ANR and crash fixes, smooth frame rates on low-end phones, smaller builds and memory use.</p></div>
+<div class="s" style="--a:var(--teal)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11A8 8 0 0 0 5.6 7M4 4v4h4M4 13a8 8 0 0 0 14.4 4M20 20v-4h-4"/></svg><h3>Updates &amp; live ops</h3><p>Taking over existing games: new features, SDK upgrades, UI refresh and stability passes.</p></div>
+<div class="s" style="--a:var(--pink)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM6 7h12M6 17h12M10 12h4"/></svg><h3>UI / UX polish</h3><p>Clean, readable mobile UI that fits every screen, notch and tablet.</p></div>
 </div>
 </div></section>
 
-<section><div class="wrap">
-<div class="sh"><div><h2>Skills & tools</h2></div></div>
-<div class="skills"><span>Unity (C#)</span><span>AppLovin MAX</span><span>Google AdMob</span><span>In-App Purchases</span><span>Firebase (Analytics, Remote Config, Crashlytics)</span><span>AppsFlyer</span><span>Android (Gradle, IL2CPP)</span><span>Performance & build size</span><span>Git</span></div>
+<section class="alt"><div class="wrap">
+<div class="sh"><div><h2>Skills &amp; tools</h2></div></div>
+<div class="skills"><span>Unity (C#)</span><span>AppLovin MAX</span><span>Google AdMob</span><span>In-App Purchases</span><span>Firebase (Analytics, Remote Config, Crashlytics)</span><span>AppsFlyer</span><span>Android (Gradle, IL2CPP)</span><span>Performance &amp; build size</span><span>Git</span></div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="cta">
-<h2>Let's build your next game</h2>
-<p>Open to full-time roles, freelance projects and game updates. Reach me on any of these.</p>
+<div><h2>Let's build your next game</h2>
+<p>Open to full-time roles, freelance projects and game updates. Reach me on any of these.</p></div>
 <div class="btns"><a class="btn primary" href="mailto:ferozghaffar1856@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/ferozghaffar/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://wa.me/923451486848" target="_blank" rel="noopener">WhatsApp</a></div>
 </div></div></section>
+</main>
 
-<footer>&copy; <span id="yr"></span> Feroz Ghaffar &middot; Unity Game Developer</footer>
+<footer><div class="wrap">&copy; <span id="yr"></span> Feroz Ghaffar &middot; Unity Game Developer</div></footer>
 
 <script>
-const GAMES = [{"name": "DutyFree Store Manager Sim 3D", "url": "", "icon": "img/past/dutyfree-store-manager-sim-3d.webp", "store": "ios", "role": "Built from scratch", "removed": true}, {"name": "ZappWing", "url": "", "icon": "img/past/zappwing.webp", "store": "ios", "role": "Built from scratch", "removed": true}, {"name": "Superhero GT Racing Car Stunt", "url": "", "icon": "img/past/superhero-gt-racing-car-stunt.webp", "store": "ios", "role": "Built from scratch", "removed": true}, {"name": "Slope Sprinter", "url": "", "icon": "img/past/slope-sprinter.webp", "store": "ios", "role": "Built from scratch", "removed": true}, {"name": "Nuts Bolts Screw Challenges", "url": "", "icon": "img/past/nuts-bolts-screw-challenges.webp", "store": "ios", "role": "Built from scratch", "removed": true}, {"name": "Anti-Stress ChillPop Game", "url": "", "icon": "img/past/anti-stress-chillpop-game.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "US Army Vehicle Transport Game", "url": "", "icon": "img/past/us-army-vehicle-transport-game.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "Erase Game: Save Emoji", "url": "", "icon": "img/past/erase-game-save-emoji.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "Color Merge Sticker 2D", "url": "", "icon": "img/past/color-merge-sticker-2d.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "Home Restoration Fix ASMR Game", "url": "", "icon": "img/past/home-restoration-fix-asmr-game.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "Organize IT Perfect Tidy Life", "url": "", "icon": "img/past/organize-it-perfect-tidy-life.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "Wood Hexagone Puzzle 3D", "url": "", "icon": "img/past/wood-hexagone-puzzle-3d.webp", "store": "ios", "role": "Updates & live ops", "removed": true}, {"name": "Fight City Gang Game", "url": "https://apps.apple.com/az/app/fight-city-gang-game-3d/id6738644223", "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/df/cc/8e/dfcc8e4f-6675-67ef-40f9-448290afb976/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/400x400ia-75.webp", "store": "ios", "role": "Updates & live ops"}, {"name": "Bird Sort", "url": "https://play.google.com/store/apps/details?id=com.gc.bird.sorting.color.game", "icon": "https://play-lh.googleusercontent.com/OKj-YaqUgY-ezLiI194F5637XEM0r0bE4NogrDaiA1fpI1DAOZuay9JLtKcyhdOwYQ=w240-h480-rw", "store": "android", "role": "Built from scratch"}, {"name": "Kitchen Set Cooking 3D Game", "url": "https://play.google.com/store/apps/details?id=com.gcr.cooking.cheft.set.kitchen.games", "icon": "https://play-lh.googleusercontent.com/PLmx1VYMEr3eyz0t5T9GttKHecz3giunG1cqcoRhNYwYsFekn47vjt45dS449lFVzZ2K=w240-h480-rw", "store": "android", "role": "Built from scratch"}, {"name": "Idle Dream Restaurant Tycoon", "url": "https://play.google.com/store/apps/details?id=com.MarkStudio.DreamRestaurantTycoon3Didle", "icon": "https://play-lh.googleusercontent.com/kO4uX238zBjVaMFtak7-sthzVRIBGlQ7TVfW7lokmA23nCRdzy9PZDeZuLVaAScUqHM=w240-h480-rw", "store": "android", "role": "Built from scratch"}, {"name": "City Train Driver Game", "url": "", "icon": "img/past/city-train-driver-game.webp", "store": "android", "role": "Updates & live ops", "removed": true}, {"name": "Gangster Game Vegas Crime", "url": "", "icon": "img/past/gangster-game-vegas-crime.webp", "store": "android", "role": "Updates & live ops", "removed": true}, {"name": "Going Balls 3D Gyrosphere Game", "url": "https://www.amazon.com/Going-Balls-3D-Gyrosphere-Game/dp/B0DQDKG9ZY", "icon": "https://m.media-amazon.com/images/I/81hbncgqzeL.png", "store": "amazon", "role": "Worked on"}, {"name": "Dreamy Room Makeover - Home Decor Designer", "url": "https://www.amazon.com/Dreamy-Room-Makeover-Decor-Designer/dp/B0G2XBMH1B", "icon": "https://m.media-amazon.com/images/I/81lSz9a4BXL.png", "store": "amazon", "role": "Worked on"}, {"name": "Offroad 4x4 Jeep Driving Simulator Game", "url": "https://www.amazon.com/Offroad-Jeep-Driving-Simulator-Game/dp/B0FSNDWJK6", "icon": "https://m.media-amazon.com/images/I/81vEwVMvQXL.png", "store": "amazon", "role": "Worked on"}, {"name": "BMX Cycle Extreme: Stunt Riding Challenge", "url": "https://www.amazon.com/BMX-Cycle-Extreme-Riding-Challenge/dp/B0FSSBQ5TS", "icon": "https://m.media-amazon.com/images/I/816cdjLvMnL.png", "store": "amazon", "role": "Worked on"}, {"name": "Wood Nuts & Bolts: Screw Puzzle Challenge", "url": "https://www.amazon.com/Wood-Nuts-Bolts-Puzzle-Challenge/dp/B0FSDP5VCM", "icon": "https://m.media-amazon.com/images/I/81JlYYzsXEL.png", "store": "amazon", "role": "Worked on"}, {"name": "Dreamy Land Sticker Doodle Creative", "url": "https://www.amazon.com/Dreamy-Land-Sticker-Doodle-Creative/dp/B0FS7Q7FHG", "icon": "https://m.media-amazon.com/images/I/817F+LzmTiL.png", "store": "amazon", "role": "Worked on"}, {"name": "Supermarket Simulator: Shopping Store Game", "url": "https://www.amazon.com/Supermarket-Simulator-Shopping-Store-Game/dp/B0FT65GFJY", "icon": "https://m.media-amazon.com/images/I/81rImMX39GL.png", "store": "amazon", "role": "Worked on"}, {"name": "Brainrot Meme Merge: Crazy Fun Puzzle Match", "url": "https://www.amazon.com/Brainrot-Meme-Merge-Crazy-Puzzle/dp/B0FT1ZWZ4K", "icon": "https://m.media-amazon.com/images/I/81vRO+6TF3L.png", "store": "amazon", "role": "Worked on"}, {"name": "Find Cat Spot Hidden Puzzle", "url": "https://www.amazon.com/Find-Cat-Spot-Hidden-Puzzle/dp/B0FS7H44K5", "icon": "https://m.media-amazon.com/images/I/81VvOp5l9rL.png", "store": "amazon", "role": "Worked on"}, {"name": "Real Boxing 3D: Wrestling Fight Simulator", "url": "https://www.amazon.com/Real-Boxing-3D-Wrestling-Simulator/dp/B0FSNRN86G", "icon": "https://m.media-amazon.com/images/I/81nITIBINAL.png", "store": "amazon", "role": "Worked on"}, {"name": "Traffic Away: Escape the Car Jam Puzzle Game", "url": "https://www.amazon.com/Traffic-Away-Escape-Puzzle-Game/dp/B0FSL2HJD1", "icon": "https://m.media-amazon.com/images/I/81v0VICXEeL.png", "store": "amazon", "role": "Worked on"}, {"name": "Grill Master: Food Sorting Puzzle Challenge", "url": "https://www.amazon.com/Grill-Master-Sorting-Puzzle-Challenge/dp/B0FSKCXT29", "icon": "https://m.media-amazon.com/images/I/710EaomutYL.png", "store": "amazon", "role": "Worked on"}, {"name": "Find Differences Spot Puzzle Challenge", "url": "https://www.amazon.com/Find-Differences-Spot-Puzzle-Challenge/dp/B0FS6GR9PT", "icon": "https://m.media-amazon.com/images/I/81cHznQNwpL.png", "store": "amazon", "role": "Worked on"}, {"name": "Screw Jam Unscrew Puzzle Teaser", "url": "https://www.amazon.com/Screw-Jam-Unscrew-Puzzle-Teaser/dp/B0FSDNP7VD", "icon": "https://m.media-amazon.com/images/I/81puLVDblDL.png", "store": "amazon", "role": "Worked on"}, {"name": "Emoji Sorting Puzzle", "url": "https://www.amazon.com/Game-Tower-Studios-Sorting-Puzzle/dp/B0G65CGS8D", "icon": "https://m.media-amazon.com/images/I/71ofWuIQqQL.png", "store": "amazon", "role": "Worked on"}];
-const FEATURED = ["Fight City Gang Game", "Idle Dream Restaurant Tycoon", "Kitchen Set Cooking 3D Game", "Bird Sort", "Supermarket Simulator: Shopping Store Game", "Going Balls 3D Gyrosphere Game"];
+/* ONE entry per game; the counters, filters and grids follow this list.
+   Live game:  name, url, icon, store ("android" | "ios" | "amazon"), role
+   Optional:   downloads:"50K+"  (only a number shown on the store page)
+               featured:1..n     (position in Featured; also needs shot, line, accent)
+   Past game:  removed:true and url:"".  Optional apk:"<download link>" shows a Download APK button; leave it out for no button. */
+const GAMES = [
+ {"name": "+100 Keyboard Escape Challenge", "url": "https://play.google.com/store/apps/details?id=com.gv.steal.supercar.fish.memerot", "store": "android", "role": "Built from scratch", "downloads": "1M+", "icon": "img/live/100-keyboard-escape-challenge.webp", "featured": 1, "shot": "img/shots/keyboard-escape.webp", "line": "Giant-keyboard parkour: sprint and jump across the keys, dodge moving obstacles and unlock new characters.", "accent": "#ffc247"},
+ {"name": "Gilla", "url": "https://play.google.com/store/apps/details?id=com.pti.school.boy.sim", "store": "android", "role": "Built from scratch", "downloads": "50K+", "icon": "img/live/gilla.webp", "featured": 2, "shot": "img/shots/gilla.webp", "line": "Online multiplayer Backrooms chase: one player hunts as the monster, the rest try to survive five minutes.", "accent": "#8fd64a"},
+ {"name": "Sheru Bhai vs Oggy Bhai", "url": "https://play.google.com/store/apps/details?id=com.pti.sheru.bhai.vs.ogy.bhai", "store": "android", "role": "Built from scratch", "downloads": "50K+", "icon": "img/live/sheru-bhai-vs-oggy-bhai.webp", "featured": 9, "shot": "img/shots/sheru-oggy.webp", "line": "A comic showdown between two larger-than-life rivals: pick a side and win the clash.", "accent": "#5aa9ff"},
+ {"name": "Kursi Kalesh: Neta Fight Game", "url": "https://play.google.com/store/apps/details?id=com.baba.chair.clash", "store": "android", "role": "Built from scratch", "icon": "img/live/kursi-kalesh-neta-fight-game.webp", "featured": 4, "shot": "img/shots/kursi-kalesh.webp", "line": "A 3D cartoon fighter with 20 characters, combos, super moves, a story mode and daily challenges.", "accent": "#ff8f33"},
+ {"name": "Color Blast: Pop & Win", "url": "https://play.google.com/store/apps/details?id=com.pxl.bubble.shoot.sim", "store": "android", "role": "Built from scratch", "icon": "img/live/color-blast-pop-win.webp"},
+ {"name": "I Am Goat", "url": "https://play.google.com/store/apps/details?id=com.pti.goat.life", "store": "android", "role": "Built from scratch", "icon": "img/live/i-am-goat.webp"},
+ {"name": "Fight City Gang Game", "url": "https://apps.apple.com/us/app/fight-city-gang-game-3d/id6738644223", "icon": "img/live/fight-city-gang-game.webp", "store": "ios", "role": "Updates & live ops", "featured": 7, "shot": "img/shots/fight-city.webp", "line": "A 3D gang action game: explore the city on foot or behind the wheel.", "accent": "#ff5d8f"},
+ {"name": "Bird Sort", "url": "https://play.google.com/store/apps/details?id=com.gc.bird.sorting.color.game", "icon": "img/live/bird-sort.webp", "store": "android", "role": "Built from scratch", "downloads": "10K+", "featured": 8, "shot": "img/shots/bird-sort.webp", "line": "A colour-sorting puzzle: group matching birds and free them into the sky.", "accent": "#35c7b0"},
+ {"name": "Kitchen Set Cooking 3D Game", "url": "https://play.google.com/store/apps/details?id=com.gcr.cooking.cheft.set.kitchen.games", "icon": "img/live/kitchen-set-cooking-3d-game.webp", "store": "android", "role": "Built from scratch", "downloads": "10K+", "featured": 6, "shot": "img/shots/kitchen-set.webp", "line": "A cooking and time-management game: chop, grill and bake dishes from many cuisines.", "accent": "#b48cff"},
+ {"name": "Idle Dream Restaurant Tycoon", "url": "https://play.google.com/store/apps/details?id=com.MarkStudio.DreamRestaurantTycoon3Didle", "icon": "img/live/idle-dream-restaurant-tycoon.webp", "store": "android", "role": "Built from scratch", "featured": 5, "shot": "img/shots/dream-restaurant.webp", "line": "An idle restaurant sim: manage the kitchen, hire chefs and grow a small burger shop into a big brand.", "accent": "#35c7b0"},
+ {"name": "Going Balls 3D Gyrosphere Game", "url": "https://www.amazon.com/Going-Balls-3D-Gyrosphere-Game/dp/B0DQDKG9ZY", "icon": "img/live/going-balls-3d-gyrosphere-game.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Dreamy Room Makeover - Home Decor Designer", "url": "https://www.amazon.com/Dreamy-Room-Makeover-Decor-Designer/dp/B0G2XBMH1B", "icon": "img/live/dreamy-room-makeover-home-decor-designer.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Offroad 4x4 Jeep Driving Simulator Game", "url": "https://www.amazon.com/Offroad-Jeep-Driving-Simulator-Game/dp/B0FSNDWJK6", "icon": "img/live/offroad-4x4-jeep-driving-simulator-game.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "BMX Cycle Extreme: Stunt Riding Challenge", "url": "https://www.amazon.com/BMX-Cycle-Extreme-Riding-Challenge/dp/B0FSSBQ5TS", "icon": "img/live/bmx-cycle-extreme-stunt-riding-challenge.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Wood Nuts & Bolts: Screw Puzzle Challenge", "url": "https://www.amazon.com/Wood-Nuts-Bolts-Puzzle-Challenge/dp/B0FSDP5VCM", "icon": "img/live/wood-nuts-bolts-screw-puzzle-challenge.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Dreamy Land Sticker Doodle Creative", "url": "https://www.amazon.com/Dreamy-Land-Sticker-Doodle-Creative/dp/B0FS7Q7FHG", "icon": "img/live/dreamy-land-sticker-doodle-creative.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Supermarket Simulator: Shopping Store Game", "url": "https://www.amazon.com/Supermarket-Simulator-Shopping-Store-Game/dp/B0FT65GFJY", "icon": "img/live/supermarket-simulator-shopping-store-game.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Brainrot Meme Merge: Crazy Fun Puzzle Match", "url": "https://www.amazon.com/Brainrot-Meme-Merge-Crazy-Puzzle/dp/B0FT1ZWZ4K", "icon": "img/live/brainrot-meme-merge-crazy-fun-puzzle-match.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Find Cat Spot Hidden Puzzle", "url": "https://www.amazon.com/Find-Cat-Spot-Hidden-Puzzle/dp/B0FS7H44K5", "icon": "img/live/find-cat-spot-hidden-puzzle.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Real Boxing 3D: Wrestling Fight Simulator", "url": "https://www.amazon.com/Real-Boxing-3D-Wrestling-Simulator/dp/B0FSNRN86G", "icon": "img/live/real-boxing-3d-wrestling-fight-simulator.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Traffic Away: Escape the Car Jam Puzzle Game", "url": "https://www.amazon.com/Traffic-Away-Escape-Puzzle-Game/dp/B0FSL2HJD1", "icon": "img/live/traffic-away-escape-the-car-jam-puzzle-game.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Grill Master: Food Sorting Puzzle Challenge", "url": "https://www.amazon.com/Grill-Master-Sorting-Puzzle-Challenge/dp/B0FSKCXT29", "icon": "img/live/grill-master-food-sorting-puzzle-challenge.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Find Differences Spot Puzzle Challenge", "url": "https://www.amazon.com/Find-Differences-Spot-Puzzle-Challenge/dp/B0FS6GR9PT", "icon": "img/live/find-differences-spot-puzzle-challenge.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Screw Jam Unscrew Puzzle Teaser", "url": "https://www.amazon.com/Screw-Jam-Unscrew-Puzzle-Teaser/dp/B0FSDNP7VD", "icon": "img/live/screw-jam-unscrew-puzzle-teaser.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "Emoji Sorting Puzzle", "url": "https://www.amazon.com/Game-Tower-Studios-Sorting-Puzzle/dp/B0G65CGS8D", "icon": "img/live/emoji-sorting-puzzle.webp", "store": "amazon", "role": "Worked on"},
+ {"name": "DutyFree Store Manager Sim 3D", "url": "", "icon": "img/past/dutyfree-store-manager-sim-3d.webp", "store": "ios", "role": "Built from scratch", "removed": true},
+ {"name": "ZappWing", "url": "", "icon": "img/past/zappwing.webp", "store": "ios", "role": "Built from scratch", "removed": true},
+ {"name": "Superhero GT Racing Car Stunt", "url": "", "icon": "img/past/superhero-gt-racing-car-stunt.webp", "store": "ios", "role": "Built from scratch", "removed": true},
+ {"name": "Slope Sprinter", "url": "", "icon": "img/past/slope-sprinter.webp", "store": "ios", "role": "Built from scratch", "removed": true},
+ {"name": "Nuts Bolts Screw Challenges", "url": "", "icon": "img/past/nuts-bolts-screw-challenges.webp", "store": "ios", "role": "Built from scratch", "removed": true},
+ {"name": "Anti-Stress ChillPop Game", "url": "", "icon": "img/past/anti-stress-chillpop-game.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "US Army Vehicle Transport Game", "url": "", "icon": "img/past/us-army-vehicle-transport-game.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "Erase Game: Save Emoji", "url": "", "icon": "img/past/erase-game-save-emoji.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "Color Merge Sticker 2D", "url": "", "icon": "img/past/color-merge-sticker-2d.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "Home Restoration Fix ASMR Game", "url": "", "icon": "img/past/home-restoration-fix-asmr-game.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "Organize IT Perfect Tidy Life", "url": "", "icon": "img/past/organize-it-perfect-tidy-life.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "Wood Hexagone Puzzle 3D", "url": "", "icon": "img/past/wood-hexagone-puzzle-3d.webp", "store": "ios", "role": "Updates & live ops", "removed": true},
+ {"name": "City Train Driver Game", "url": "", "icon": "img/past/city-train-driver-game.webp", "store": "android", "role": "Updates & live ops", "removed": true},
+ {"name": "Gangster Game Vegas Crime", "url": "", "icon": "img/past/gangster-game-vegas-crime.webp", "store": "android", "role": "Updates & live ops", "removed": true}
+];
 const STORE = {ios:"App Store", android:"Google Play", amazon:"Amazon"};
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const chips = g => `<div class="chips"><span class="chip ${g.store}">${STORE[g.store]}</span><span class="chip role">${esc(g.role)}</span></div>`;
-document.getElementById("feat").innerHTML = FEATURED.map(n => GAMES.find(g => g.name === n)).filter(Boolean).map(g =>
- `<a class="fcard" href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc(g.icon)}" alt="${esc(g.name)}" loading="lazy"><div><h3>${esc(g.name)}</h3>${chips(g)}</div></a>`).join("");
+const icon = (g, n) => `<img src="${esc(g.icon)}" alt="" width="${n}" height="${n}" loading="lazy">`;
+const chips = g => `<div class="chips">${g.downloads ? `<span class="chip dl">${esc(g.downloads)} downloads</span>` : ""}<span class="chip ${g.store}">${STORE[g.store]}</span><span class="chip">${esc(g.role)}</span></div>`;
+const apk = g => g.apk ? `<a class="apk" href="${esc(g.apk)}" rel="noopener" aria-label="Download APK of ${esc(g.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Download APK</a>` : "";
+
+$("feat").innerHTML = GAMES.filter(g => g.featured).sort((a,b) => a.featured - b.featured).map(g =>
+ `<a class="fcard" style="--a:${esc(g.accent)}" href="${esc(g.url)}" target="_blank" rel="noopener"><img class="media" src="${esc(g.shot)}" alt="Store pictures of ${esc(g.name)}" width="768" height="432" loading="lazy"><div class="fb"><div class="fh">${icon(g,56)}<h3>${esc(g.name)}</h3></div><p>${esc(g.line)}</p>${chips(g)}<span class="go">View on ${STORE[g.store]}</span></div></a>`).join("");
+
 function renderGrid(k){
- const list = GAMES.filter(g => !g.removed).filter(g => k==="all" || g.store===k || (k==="scratch" && g.role==="Built from scratch"));
- document.getElementById("grid").innerHTML = list.map(g =>
-  `<a class="g" href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc(g.icon)}" alt="${esc(g.name)}" loading="lazy"><h4>${esc(g.name)}</h4>${chips(g)}</a>`).join("");
+ $("grid").innerHTML = GAMES.filter(g => !g.removed && (k==="all" || g.store===k || (k==="scratch" && g.role==="Built from scratch"))).map(g =>
+  `<a class="g" href="${esc(g.url)}" target="_blank" rel="noopener">${icon(g,68)}<div><h3>${esc(g.name)}</h3>${chips(g)}</div></a>`).join("");
 }
-document.getElementById("filters").addEventListener("click", e => {
+$("filters").addEventListener("click", e => {
  const b = e.target.closest(".f"); if (!b) return;
- document.querySelectorAll(".f").forEach(x => x.classList.toggle("on", x === b)); renderGrid(b.dataset.k);
+ document.querySelectorAll(".f").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+ renderGrid(b.dataset.k);
 });
 renderGrid("all");
-document.getElementById("pastGrid").innerHTML = GAMES.filter(g => g.removed).map(g =>
- `<div class="g past-g"><img src="${esc(g.icon)}" alt="${esc(g.name)}" loading="lazy"><h4>${esc(g.name)}</h4><div class="chips"><span class="chip ${g.store}">${STORE[g.store]}</span><span class="chip off">No longer on store</span></div><div class="chips"><span class="chip role">${esc(g.role)}</span></div></div>`).join("");
-document.getElementById("sGames").textContent = GAMES.length + "+";
-document.getElementById("sScratch").textContent = GAMES.filter(g => g.role==="Built from scratch").length;
-document.getElementById("yr").textContent = new Date().getFullYear();
+$("pastGrid").innerHTML = GAMES.filter(g => g.removed).map(g =>
+ `<div class="g past-g">${icon(g,68)}<div><h3>${esc(g.name)}</h3><div class="chips"><span class="chip">No longer on ${STORE[g.store]}</span><span class="chip">${esc(g.role)}</span></div>${apk(g)}</div></div>`).join("");
+$("sGames").textContent = GAMES.length;
+$("sScratch").textContent = GAMES.filter(g => g.role==="Built from scratch").length;
+$("yr").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
